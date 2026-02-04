@@ -1,0 +1,198 @@
+/* 1. RESETARE ȘI FUNDAL */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    font-family: 'Josefin Sans', sans-serif;
+    overflow-x: hidden; /* Previne scroll-ul lateral pe mobil */
+    position: relative;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="font-size:24px"><text y="24">❤️</text></svg>'), auto;
+}
+
+/* 2. EFECTE DE EXPLOZIE ȘI CRĂPĂTURĂ */
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.shake-effect { animation: shake 0.2s infinite; }
+
+.explosion-flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 10002;
+    animation: flash-out 0.5s forwards;
+}
+
+@keyframes flash-out { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+.cracked-screen {
+    position: fixed;
+    inset: 0;
+    background-image: url('https://i.imgur.com/9y0T68X.png');
+    background-size: cover;
+    background-position: center;
+    z-index: 2; 
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* 3. PLICUL (Repară eroarea din Image 1000049514.jpg) */
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+    z-index: 5;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#envelope {
+    width: 70vw; /* Se adaptează pe mobil */
+    max-width: 250px; /* Nu devine gigant pe desktop */
+    height: auto;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* 4. FEREASTRA PRINCIPALĂ (Repară eroarea din Image 1000049516.jpg) */
+#letter-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    padding: 15px;
+}
+
+.letter-window {
+    width: 95vw;
+    max-width: 550px;
+    height: auto; /* Permite ferestrei să se lungească pe verticală pe mobil */
+    min-height: 400px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Împrăștie titlul, pisica și butoanele */
+    align-items: center;
+    text-align: center;
+    
+    background-image: url("window.png");
+    background-size: 100% 100%; /* Important: forțează chenarul să îmbrace tot conținutul */
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    padding: 55px 25px 40px 25px; /* Padding generos pentru a nu depăși marginile desenului */
+    box-sizing: border-box;
+    
+    opacity: 0;
+    transform: scale(0.8);
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.letter-window.open {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 5. STAREA FINALĂ (Vignette) */
+.letter-window.final {
+    box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.8);
+}
+
+.pulse-animation {
+    animation: beat 0.8s infinite ease-in-out;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+/* 6. ELEMENTE INTERIOARE (Pisica și Butoane) */
+h1#letter-title {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+    margin: 0;
+    color: black;
+    line-height: 1.2;
+}
+
+.cat {
+    width: 140px;
+    max-width: 55%;
+    height: auto;
+    margin: 10px 0;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.btn {
+    width: 85px;
+    max-width: 25vw;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.btn:hover { transform: scale(1.1); }
+
+/* 7. TEXT FINAL CU SCLIPICI */
+#final-text {
+    display: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff4d6d;
+    background: linear-gradient(90deg, #fff, #ffe5ec, #ff4d6d, #ffe5ec, #fff);
+    background-size: 200% auto;
+    animation: shimmer 2s linear infinite;
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 2px solid #ff4d6d;
+    margin-top: 10px;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200%; }
+    100% { background-position: 200%; }
+}
+
+/* 8. PLOAIE DE INIMI */
+.falling-heart {
+    position: fixed;
+    top: -50px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+/* 9. AJUSTĂRI MICI PENTRU ECRANE FOARTE ÎNGUSTE */
+@media (max-width: 360px) {
+    .letter-window { padding: 50px 15px 30px 15px; }
+    .btn { width: 70px; }
+    h1#letter-title { font-size: 1rem; }
+}
